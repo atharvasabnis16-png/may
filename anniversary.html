@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Story ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────
+   HOW TO CUSTOMIZE THIS FILE
+   ─────────────────────────────────────────────────────
+   1. Scroll down to the CONFIG section in <script>
+   2. Fill in your names and labels
+   3. Add photo URLs or paste base64 image strings
+   4. Add your video file paths to CONFIG.videos[]
+   5. Open in Chrome, press F11 for fullscreen, screen-record!
+   ───────────────────────────────────────────────────── */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #000;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  cursor: none;
+  user-select: none;
+}
+
+/* ══════════════════ SCENE SYSTEM ══════════════════ */
+.scene {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.1s ease;
+}
+.scene.on { opacity: 1; pointer-events: auto; }
+
+/* ══════════════════ SCENE 1 — INTRO ══════════════════ */
+#s-intro {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.n-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.n-glow {
+  position: absolute;
+  width: 40vmin;
+  height: 40vmin;
+  background: radial-gradient(circle, rgba(229,9,20,0.35) 0%, transparent 70%);
+  animation: glowPulse 4.5s ease-in-out forwards;
+}
+
+@keyframes glowPulse {
+  0%   { transform: scale(0); opacity: 0; }
+  20%  { opacity: 1; transform: scale(1.5); }
+  50%  { opacity: 0.8; transform: scale(1.8); }
+  80%  { opacity: 0.5; }
+  100% { opacity: 0; transform: scale(2.5); }
+}
+
+.n-letter {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: clamp(120px, 28vmin, 300px);
+  color: #E50914;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+  animation: nAnimate 4.5s ease-in-out forwards;
+  letter-spacing: -2px;
+}
+
+@keyframes nAnimate {
+  0%   { transform: scale(3.5) translateY(5px); opacity: 0; filter: brightness(2.5) blur(8px); }
+  12%  { opacity: 1; }
+  35%  { transform: scale(1.04); filter: brightness(1.4) blur(0); }
+  55%  { transform: scale(1); filter: brightness(1); }
+  78%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.88); }
+}
+
+.n-shimmer {
+  position: absolute;
+  inset: -20px;
+  background: linear-gradient(
+    108deg,
+    transparent 30%,
+    rgba(255,220,200,0.55) 48%,
+    rgba(255,255,255,0.35) 50%,
+    rgba(255,220,200,0.3) 52%,
+    transparent 70%
+  );
+  animation: shimmerPass 4.5s ease-in-out forwards;
+  z-index: 3;
+  pointer-events: none;
+}
+
+@keyframes shimmerPass {
+  0%,18%  { transform: translateX(-200%); opacity: 0; }
+  25%     { opacity: 1; }
+  58%     { transform: translateX(250%); opacity: 0; }
+  100%    { opacity: 0; }
+}
+
+.n-underline {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, #E50914, transparent);
+  animation: underlineAnim 4.5s ease-in-out forwards;
+  z-index: 2;
+}
+
+@keyframes underlineAnim {
+  0%,30% { transform: scaleX(0); opacity: 0; }
+  45%    { transform: scaleX(1); opacity: 1; }
+  78%    { opacity: 1; }
+  100%   { opacity: 0; }
+}
+
+/* ══════════════════ SCENE 2 — PROFILES ══════════════════ */
+#s-profiles {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5vh;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(229,9,20,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(229,9,20,0.04) 0%, transparent 60%),
+    #141414;
+}
+
+.who-heading {
+  color: #e5e5e5;
+  font-size: clamp(22px, 3.2vw, 52px);
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.profiles-row {
+  display: flex;
+  gap: clamp(20px, 4vw, 70px);
+  align-items: flex-start;
+}
+
+.p-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8vh;
+  transition: transform 0.3s ease;
+}
+
+.p-avatar {
+  width: clamp(70px, 11vw, 165px);
+  height: clamp(70px, 11vw, 165px);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  transition: border-color 0.35s, box-shadow 0.35s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(22px, 3.5vw, 58px);
+  position: relative;
+}
+
+.p-avatar.no-photo {
+  background: linear-gradient(135deg, #1a0a0b 0%, #3d1216 50%, #B20710 100%);
+}
+
+.p-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.p-label {
+  color: #757575;
+  font-size: clamp(10px, 1.05vw, 17px);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+
+.p-card.hovered .p-avatar {
+  border-color: #fff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 8px 30px rgba(229,9,20,0.2);
+}
+.p-card.hovered .p-label {
+  color: #e5e5e5;
+}
+
+/* ══════════════════ SCENE 3 — BROWSE ══════════════════ */
+#s-browse {
+  display: flex;
+  flex-direction: column;
+  background: #141414;
+  overflow: hidden;
+}
+
+/* Topbar */
+.nf-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 30;
+  padding: 2.2vh 4.5vw;
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, transparent 100%);
+}
+
+.nf-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(18px, 2.8vw, 42px);
+  color: #E50914;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.nf-nav {
+  display: flex;
+  gap: 2vw;
+  color: #d2d2d2;
+  font-size: clamp(9px, 0.95vw, 15px);
+  font-weight: 400;
+}
+
+.nf-nav span { cursor: pointer; transition: color 0.2s; }
+.nf-nav span:hover { color: white; }
+
+/* Hero Billboard */
+.hero-area {
+  position: relative;
+  width: 100%;
+  height: 62vh;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.hero-bg {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-bg-placeholder {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #0d0d1a 0%, #1a0d1a 30%, #0d1a2e 60%, #1a0d0d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.12);
+  font-size: clamp(12px, 1.5vw, 20px);
+  font-style: italic;
+  letter-spacing: 2px;
+}
+
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.1) 70%, transparent 100%),
+    linear-gradient(to top, #141414 0%, rgba(20,20,20,0.6) 25%, transparent 55%);
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 14%;
+  left: 5%;
+  max-width: 44%;
+  z-index: 10;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #E50914;
+  font-size: clamp(8px, 0.8vw, 12px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1.2vh;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 3px;
+  height: 3px;
+  background: #E50914;
+  border-radius: 50%;
+}
+
+.hero-show-name {
+  color: #fff;
+  font-size: clamp(22px, 5vw, 78px);
+  font-weight: 700;
+  line-height: 1.02;
+  margin-bottom: 1.5vh;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  letter-spacing: -1px;
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.5vw;
+  margin-bottom: 1.2vh;
+  font-size: clamp(9px, 0.95vw, 14px);
+}
+
+.stat-match { color: #46d369; font-weight: 700; }
+.stat-dot   { color: #555; }
+.stat-info  { color: #a0a0a0; }
+
+.hero-desc {
+  color: #d2d2d2;
+  font-size: clamp(9px, 0.9vw, 14px);
+  line-height: 1.65;
+  margin-bottom: 3vh;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 300;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1vw;
+}
+
+.cta-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.7vw;
+  padding: 1.1vh 2.4vw;
+  border-radius: 5px;
+  border: none;
+  font-size: clamp(10px, 1.1vw, 17px);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.cta-play {
+  background: #fff;
+  color: #000;
+}
+
+.cta-info {
+  background: rgba(109,109,110,0.6);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+.cta-btn:hover { filter: brightness(0.82); }
+
+/* Thumbnail Rows */
+.browse-content {
+  flex: 1;
+  padding: 1.5vh 4.5vw 0;
+  overflow: hidden;
+}
+
+.thumb-row { margin-bottom: 2.5vh; }
+
+.thumb-row-label {
+  color: #e5e5e5;
+  font-size: clamp(10px, 1.15vw, 17px);
+  font-weight: 600;
+  margin-bottom: 1vh;
+  letter-spacing: 0.3px;
+}
+
+.thumb-row-items {
+  display: flex;
+  gap: 0.5vw;
+  overflow: hidden;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: clamp(70px, 13.5vw, 210px);
+  height: clamp(40px, 7.5vw, 118px);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(14px, 1.8vw, 28px);
+  position: relative;
+}
+
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb.highlight { box-shadow: 0 0 0 3px #E50914; transform: scale(1.04); }
+
+/* ══════════════════ SCENE 4 — VIDEO ══════════════════ */
+#s-video {
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#s-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vid-placeholder {
+  color: rgba(255,255,255,0.22);
+  text-align: center;
+  font-size: clamp(14px, 1.8vw, 24px);
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.vid-placeholder small {
+  display: block;
+  font-size: 0.6em;
+  color: rgba(255,255,255,0.12);
+  margin-top: 1.5vh;
+}
+
+/* ══════════════════ SCENE 5 — FINAL PHOTO ══════════════════ */
+#s-final {
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.final-photo-wrap {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.final-photo-wrap img {
+  max-width: 100vw;
+  max-height: 100vh;
+  object-fit: contain;
+  animation: finalPhotoReveal 1.5s ease-out forwards;
+}
+
+@keyframes finalPhotoReveal {
+  from { transform: scale(1.04); opacity: 0; filter: brightness(0.6); }
+  to   { transform: scale(1);    opacity: 1; filter: brightness(1); }
+}
+
+.final-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+}
+
+.final-placeholder-box {
+  width: 56vw;
+  height: 68vh;
+  background:
+    linear-gradient(135deg, #1a0505 0%, #2d0e0e 50%, #1a0a0a 100%);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5vh;
+  color: rgba(255,255,255,0.2);
+  font-size: clamp(12px, 1.4vw, 20px);
+  font-style: italic;
+  border: 1px solid rgba(229,9,20,0.15);
+}
+
+/* ══════════════════ SCENE 6 — CREDITS ══════════════════ */
+#s-credits {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.credits-reel {
+  width: 100%;
+  text-align: center;
+  padding: 0 15vw;
+  will-change: transform;
+}
+
+.credits-show-title {
+  font-family: 'Bebas Neue', sans-serif;
+  color: #E50914;
+  font-size: clamp(20px, 3.5vw, 56px);
+  letter-spacing: 6px;
+  margin-bottom: 8vh;
+  text-transform: uppercase;
+}
+
+.credits-block {
+  margin: 5vh 0;
+}
+
+.credits-role {
+  color: #555;
+  font-size: clamp(8px, 0.85vw, 12px);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 1vh;
+  font-weight: 500;
+}
+
+.credits-name {
+  color: #e5e5e5;
+  font-size: clamp(16px, 2.2vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.credits-sep {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(229,9,20,0.4), transparent);
+  margin: 5vh auto;
+}
+
+.credits-love {
+  color: #E50914;
+  font-size: clamp(18px, 2.8vw, 46px);
+  font-weight: 700;
+  margin: 6vh 0 2vh;
+  letter-spacing: -1px;
+}
+
+.credits-footer {
+  color: rgba(255,255,255,0.18);
+  font-size: clamp(9px, 0.9vw, 14px);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+/* ══════════════════ CURSOR ══════════════════ */
+#cursor {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    left 1.25s cubic-bezier(0.23, 1, 0.32, 1),
+    top  1.25s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.45s ease;
+}
+
+#cursor svg {
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(1px 2px 4px rgba(0,0,0,0.6));
+}
+
+.ripple {
+  position: fixed;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.75);
+  transform: translate(-50%, -50%) scale(0);
+  animation: rippleOut 0.6s ease-out forwards;
+  pointer-events: none;
+  z-index: 99998;
+}
+
+@keyframes rippleOut {
+  to { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 1 — NETFLIX INTRO
+═══════════════════════════════════════════ -->
+<div id="s-intro" class="scene">
+  <div class="n-container">
+    <div class="n-glow"></div>
+    <div class="n-letter">N</div>
+    <div class="n-shimmer"></div>
+    <div class="n-underline"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 2 — WHO'S WATCHING
+═══════════════════════════════════════════ -->
+<div id="s-profiles" class="scene">
+  <h1 class="who-heading">Who's watching?</h1>
+  <div class="profiles-row" id="profiles-row"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 3 — NETFLIX BROWSE
+═══════════════════════════════════════════ -->
+<div id="s-browse" class="scene">
+
+  <div class="nf-bar">
+    <div class="nf-logo-text">NETFLIX</div>
+    <nav class="nf-nav">
+      <span>Home</span>
+      <span>TV Shows</span>
+      <span>Movies</span>
+      <span>New &amp; Popular</span>
+      <span>My List</span>
+    </nav>
+  </div>
+
+  <div class="hero-area">
+    <div class="hero-bg-placeholder" id="hero-bg">Your photo will go here</div>
+    <div class="hero-fade"></div>
+    <div class="hero-content">
+      <div class="hero-badge">N Series</div>
+      <div class="hero-show-name" id="hero-title">Our Love Story</div>
+      <div class="hero-stats">
+        <span class="stat-match">100% Match</span>
+        <span class="stat-dot">•</span>
+        <span class="stat-info" id="hero-year">2025</span>
+        <span class="stat-dot">•</span>
+        <span class="stat-info">Season 1</span>
+      </div>
+      <div class="hero-desc">Two people. One crazy, beautiful, unplanned love story. And we're still in the best part.</div>
+      <div class="hero-ctas">
+        <button class="cta-btn cta-play" id="btn-play">▶&nbsp; Play</button>
+        <button class="cta-btn cta-info">ⓘ&nbsp; More Info</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="browse-content">
+    <div class="thumb-row">
+      <div class="thumb-row-label">Our Memories</div>
+      <div class="thumb-row-items" id="row-mem"></div>
+    </div>
+    <div class="thumb-row">
+      <div class="thumb-row-label">Trending With Us</div>
+      <div class="thumb-row-items" id="row-trend"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 4 — VIDEO PLAYER
+═══════════════════════════════════════════ -->
+<div id="s-video" class="scene">
+  <video id="vid" playsinline></video>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 5 — FINAL PHOTO
+═══════════════════════════════════════════ -->
+<div id="s-final" class="scene">
+  <div class="final-photo-wrap" id="final-wrap">
+    <div class="final-placeholder-box">
+      <span style="font-size:3em">📸</span>
+      <span>Your final photo goes here<br><small style="font-size:0.7em;opacity:0.6;">Set CONFIG.finalPhoto = "your-photo.jpg"</small></span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 6 — CREDITS
+═══════════════════════════════════════════ -->
+<div id="s-credits" class="scene">
+  <div class="credits-reel" id="credits-reel"></div>
+</div>
+
+<!-- Cursor -->
+<div id="cursor">
+  <svg viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3 2L3 19L7 15H7L10.5 22L13 21L9.5 14H14L3 2Z"
+      fill="white" stroke="rgba(0,0,0,0.6)" stroke-width="1.2" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<script>
+/* ╔══════════════════════════════════════════════════════════╗
+   ║           C O N F I G U R A T I O N                     ║
+   ║  Edit everything below to personalize your video        ║
+   ╚══════════════════════════════════════════════════════════╝ */
+const CONFIG = {
+
+  /* ── Names ─────────────────────────────────────────────── */
+  boyfriendName : "Atharva",           // ← Change this
+  girlfriendName: "Maitri",            // ← Change this
+  directedBy    : "God",
+  story         : "Likhi hui hai",
+
+  /* ── Show Info on Browse Screen ─────────────────────────── */
+  showTitle : "Our Love Story ❤️",
+  showYear  : "2026",
+
+  /* ── 4 Profiles ─────────────────────────────────────────── */
+  // photo: put a URL or relative path, or leave null to use emoji
+  profiles: [
+    { label: "4 Months",   photo: "w1.jpeg",  emoji: "💕" },
+    { label: "6 Months",   photo: "w2.jpeg",  emoji: "🌸" },
+    { label: "7 Months",   photo: "w3.jpeg",  emoji: "❤️" },
+    { label: "Forever ∞",  photo: "w4.jpeg",  emoji: "✨" },
+  ],
+
+  /* ── Which profile the cursor selects (0 = first) ────────── */
+  clickProfile: 3,   // → will click "7 Months"
+
+  /* ── Hero background photo ──────────────────────────────── */
+  heroPhoto: "p6.jpeg",   // e.g. "couple-hero.jpg"
+
+  /* ── Thumbnail row photos (optional, leave [] for emoji) ─── */
+  memPhotos  : ["p1.jpeg" , "p2.jpeg", "p3.jpeg", "p4.jpeg", "p5.jpeg","p11.jpeg"],   // e.g. ["mem1.jpg","mem2.jpg",...]
+  trendPhotos: ["p6.jpeg", "p7.jpeg", "p8.jpeg", "p9.jpeg", "p10.jpeg"],
+
+  /* ── Videos (play one after another) ───────────────────── */
+  videos: [
+    "v1.mp4",
+    "v2.mp4",
+    "v3.mp4",
+    // "clip1.mp4",
+    // "clip2.mp4",
+    // "clip3.mp4",
+  ],
+
+  /* ── Final photo ────────────────────────────────────────── */
+  finalPhoto: "p1.jpeg",  // e.g. "us-final.jpg"
+
+  /* ── Credits message ────────────────────────────────────── */
+  creditsTitle  : "HUMARI KAHANI",
+  creditsMessage: "Happy Anniversary ❤️",
+
+  /* ── Extra credits (optional) ───────────────────────────── */
+  extraCredits: [
+    // { role: "Special Thanks", name: "The Universe" },
+  ],
+};
+/* ══════════════════════════════════════════════════════════
+   END OF CONFIGURATION — no need to edit below this line
+══════════════════════════════════════════════════════════ */
+
+
+// ─── Build Profiles ────────────────────────────────────
+const profRow = document.getElementById('profiles-row');
+CONFIG.profiles.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'p-card';
+  card.id = `pc-${i}`;
+
+  const av = document.createElement('div');
+  av.className = 'p-avatar' + (p.photo ? '' : ' no-photo');
+  if (p.photo) {
+    av.innerHTML = `<img src="${p.photo}" alt="${p.label}">`;
+  } else {
+    av.textContent = p.emoji;
+  }
+
+  const lbl = document.createElement('div');
+  lbl.className = 'p-label';
+  lbl.textContent = p.label;
+
+  card.appendChild(av);
+  card.appendChild(lbl);
+  profRow.appendChild(card);
+});
+
+// ─── Build Hero ────────────────────────────────────────
+document.getElementById('hero-title').textContent = CONFIG.showTitle;
+document.getElementById('hero-year').textContent  = CONFIG.showYear;
+
+if (CONFIG.heroPhoto) {
+  const hb = document.getElementById('hero-bg');
+  hb.outerHTML = `<img class="hero-bg" src="${CONFIG.heroPhoto}" alt="hero">`;
+}
+
+// ─── Build Thumbnail Rows ──────────────────────────────
+const MEM_EMOJIS   = ['💑','🌹','🎭','✈️','🍽️','🌅','🌊','🎠'];
+const TREND_EMOJIS = ['💃','🎵','🌙','🌸','🎡','🦋','🌺','🌟'];
+const GRAD_PAIRS   = [
+  ['#1a0d0d','#3d1a1a'], ['#0d1a2e','#1a2d3d'], ['#1a0d2e','#2d1a3d'],
+  ['#0d1a0d','#1a2d1a'], ['#2e1a0d','#3d2d1a'], ['#0d2e2e','#1a3d3d'],
+  ['#2e0d1a','#3d1a2d'], ['#1a2e0d','#2d3d1a'],
+];
+
+function makeRow(rowId, photos, emojis) {
+  const row = document.getElementById(rowId);
+  for (let i = 0; i < 8; i++) {
+    const t = document.createElement('div');
+    t.className = 'thumb';
+    t.id = `${rowId}-${i}`;
+    if (photos[i]) {
+      t.innerHTML = `<img src="${photos[i]}" alt="memory">`;
+    } else {
+      const [c1, c2] = GRAD_PAIRS[i % GRAD_PAIRS.length];
+      t.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
+      t.innerHTML = `<span>${emojis[i % emojis.length]}</span>`;
+    }
+    row.appendChild(t);
+  }
+}
+makeRow('row-mem',   CONFIG.memPhotos,   MEM_EMOJIS);
+makeRow('row-trend', CONFIG.trendPhotos, TREND_EMOJIS);
+
+// ─── Build Credits ─────────────────────────────────────
+const allCredits = [
+  { role: 'Boyfriend',    name: CONFIG.boyfriendName },
+  { role: 'Girlfriend',   name: CONFIG.girlfriendName },
+  { role: 'Directed By',  name: CONFIG.directedBy },
+  { role: 'Story',        name: CONFIG.story },
+  ...CONFIG.extraCredits,
+];
+
+const reel = document.getElementById('credits-reel');
+reel.innerHTML = `
+  <div style="height:100vh"></div>
+  <div class="credits-show-title">${CONFIG.creditsTitle}</div>
+  ${allCredits.map((c, i) => `
+    ${i > 0 ? '<div class="credits-sep"></div>' : ''}
+    <div class="credits-block">
+      <div class="credits-role">${c.role}</div>
+      <div class="credits-name">${c.name}</div>
+    </div>
+  `).join('')}
+  <div class="credits-sep"></div>
+  <div class="credits-love">${CONFIG.creditsMessage}</div>
+  <div class="credits-footer">Made with ❤️ — just for you</div>
+  <div style="height:100vh"></div>
+`;
+
+// ─── Utility ───────────────────────────────────────────
+const $  = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function show(id) {
+  document.querySelectorAll('.scene').forEach(s => s.classList.remove('on'));
+  $(id).classList.add('on');
+}
+
+// ─── Cursor ────────────────────────────────────────────
+const cur = $('cursor');
+
+function cursorAt(x, y) {
+  cur.style.transition = 'left 0ms, top 0ms, opacity 0.4s';
+  cur.style.left = (x - 13) + 'px';
+  cur.style.top  = (y - 8)  + 'px';
+}
+
+async function cursorGo(x, y, speed = 1250) {
+  cur.style.transition = `left ${speed}ms cubic-bezier(0.23,1,0.32,1), top ${speed}ms cubic-bezier(0.23,1,0.32,1), opacity 0.4s`;
+  cur.style.left = (x - 13) + 'px';
+  cur.style.top  = (y - 8)  + 'px';
+  await wait(speed);
+}
+
+function cursorShow() { cur.style.opacity = '1'; }
+function cursorHide() { cur.style.opacity = '0'; }
+
+function ripple(x, y) {
+  const r = document.createElement('div');
+  r.className = 'ripple';
+  r.style.left = x + 'px';
+  r.style.top  = y + 'px';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 700);
+}
+
+// ─── Video Player ──────────────────────────────────────
+const vidEl = $('vid');
+let vidIdx  = 0;
+
+function startVideos() {
+  if (!CONFIG.videos.length) {
+    // No videos configured — show placeholder
+    $('s-video').innerHTML = `
+      <div class="vid-placeholder">
+        🎬 Your clips will play here<br>
+        <small>Add paths to CONFIG.videos[]<br>Moving on in 4 seconds…</small>
+      </div>`;
+    show('s-video');
+    wait(4000).then(doFinalPhoto);
+    return;
+  }
+  show('s-video');
+  playVid();
+}
+
+function playVid() {
+  if (vidIdx >= CONFIG.videos.length) { doFinalPhoto(); return; }
+  vidEl.src = CONFIG.videos[vidIdx];
+  vidEl.muted = true;
+  vidEl.onended = () => { vidIdx++; playVid(); };
+  vidEl.onerror = () => { 
+    alert('Video not found or error: ' + CONFIG.videos[vidIdx]); 
+    vidIdx++; 
+    playVid(); 
+  };
+  vidEl.play().catch(() => {
+    // If autoplay fails, try again after a short delay
+    setTimeout(() => {
+      vidEl.play().catch(() => {
+        alert('Could not play video: ' + CONFIG.videos[vidIdx]);
+        vidIdx++;
+        playVid();
+      });
+    }, 500);
+  });
+  
+  // Timeout fallback: if video doesn't end in 30 seconds, skip to next
+  setTimeout(() => {
+    if (vidEl.src === CONFIG.videos[vidIdx]) {
+      console.log('Video timeout, skipping: ' + CONFIG.videos[vidIdx]);
+      vidIdx++;
+      playVid();
+    }
+  }, 30000);
+}
+
+function doFinalPhoto() {
+  if (CONFIG.finalPhoto) {
+    $('final-wrap').innerHTML = `
+      <img src="${CONFIG.finalPhoto}" alt="us">
+      <div class="final-vignette"></div>`;
+  }
+  show('s-final');
+  wait(4800).then(doCredits);
+}
+
+function doCredits() {
+  show('s-credits');
+  const el       = reel;
+  const vpH      = window.innerHeight;
+  const totalH   = el.scrollHeight;
+  const speed    = 28; // px/s → lower = slower
+  const duration = totalH / speed;
+
+  el.style.transform  = `translateY(0px)`;
+  el.style.transition = 'none';
+  void el.offsetHeight;
+
+  el.style.transition = `transform ${duration}s linear`;
+  el.style.transform  = `translateY(-${totalH - vpH}px)`;
+}
+
+// ─── MAIN ANIMATION SEQUENCE ───────────────────────────
+async function run() {
+
+  /* ── 1. Netflix Intro (video) ── */
+  await new Promise(resolve => {
+    const introVid = document.createElement('video');
+    introVid.src = 'netflix_intro.mp4'; // ← change to your exact filename
+    introVid.autoplay = true;
+    introVid.playsInline = true;
+    introVid.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:99999;background:#000';
+    document.body.appendChild(introVid);
+    introVid.onended = () => { introVid.remove(); resolve(); };
+    introVid.onerror = () => { 
+      alert('Video not found: ' + introVid.src); 
+      introVid.remove(); 
+      resolve(); 
+    };
+    introVid.muted = true;
+    introVid.play().catch(() => resolve());
+  });
+
+  /* ── 2. Profile Screen ── */
+  show('s-profiles');
+  await wait(1000);
+
+  const profEl  = $(`pc-${CONFIG.clickProfile}`);
+  const pr      = profEl.getBoundingClientRect();
+  const px      = pr.left + pr.width  / 2;
+  const py      = pr.top  + pr.height / 2;
+
+  // Cursor starts off in corner
+  cursorAt(window.innerWidth * 0.06, window.innerHeight * 0.88);
+  cursorShow();
+  await wait(300);
+
+  // Glide to profile
+  await cursorGo(px, py, 1300);
+  await wait(350);
+
+  // Hover
+  profEl.classList.add('hovered');
+  await wait(700);
+
+  // Click
+  ripple(px, py);
+  await wait(180);
+  ripple(px, py - 4);
+  cursorHide();
+  await wait(700);
+
+  /* ── 3. Browse Screen ── */
+  show('s-browse');
+  await wait(2000);
+
+  const btn   = $('btn-play');
+  const br    = btn.getBoundingClientRect();
+  const bx    = br.left + br.width  / 2;
+  const by    = br.top  + br.height / 2;
+
+  cursorAt(window.innerWidth * 0.72, window.innerHeight * 0.12);
+  cursorShow();
+  await wait(300);
+  await cursorGo(bx, by, 1400);
+  await wait(400);
+
+  btn.style.transition = 'transform 0.15s';
+  btn.style.transform  = 'scale(1.07)';
+  await wait(300);
+
+  ripple(bx, by);
+  btn.style.transform = '';
+  cursorHide();
+  await wait(400);
+
+  /* ── 4. Videos / 5. Final / 6. Credits ── */
+  startVideos();
+}
+
+run();
+</script>
+</body>
+</html>
